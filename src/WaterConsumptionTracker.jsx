@@ -115,8 +115,8 @@ const WaterConsumptionTracker = () => {
       <defs>
         <linearGradient id="liquidGrad" x1="557" y1="150" x2="557" y2="546" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#cfe6ff"/>
-          <stop offset="0.5" stopColor="#6eb6ff"/>
-          <stop offset="1" stopColor="#1e40af"/>
+          <stop offset="0.5" stopColor="#cfe6ff"/>
+          <stop offset="1" stopColor="#cfe6ff"/>
         </linearGradient>
 
         <linearGradient id="sparkleGrad" x1="0" y1="0" x2="0" y2="1">
@@ -147,9 +147,9 @@ const WaterConsumptionTracker = () => {
 
         <g clipPath="url(#tubeClip)">
           <rect x="357" y="150" width="86" height="400" rx="43" ry="43" fill="url(#liquidGrad)" />
-          <path ref={wave1Ref} fill="rgba(255,255,255,0.35)"/>
-          <path ref={wave2Ref} fill="rgba(255,255,255,0.22)"/>
-          <path ref={wave3Ref} fill="rgba(255,255,255,0.12)"/>
+          <path ref={wave1Ref} fill="rgba(40, 191, 255, 0.4)"/>
+          <path ref={wave2Ref} fill="rgba(96, 199, 250, 0.3)"/>
+          <path ref={wave3Ref} fill="rgba(147, 214, 253, 0.2)"/>
           <rect x="357" y="150" width="86" height="400" rx="43" ry="43" fill="url(#sparkleGrad)" style={{mixBlendMode: 'soft-light'}} />
         </g>
 
