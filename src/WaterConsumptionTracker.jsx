@@ -3,7 +3,6 @@ import './WaterConsumptionTracker.css'
 
 const WaterConsumptionTracker = () => {
   const [currentValue, setCurrentValue] = useState(750)
-  const [animationTime, setAnimationTime] = useState(0)
   const wave1Ref = useRef(null)
   const wave2Ref = useRef(null)
   const wave3Ref = useRef(null)
@@ -58,9 +57,10 @@ const WaterConsumptionTracker = () => {
   }
 
   useEffect(() => {
+    let t = 0
+    
     const animateLoop = () => {
-      setAnimationTime(t => t + 0.016)
-      const t = animationTime
+      t += 0.016
 
       const bob = Math.sin(t * 0.9) * 4
 
