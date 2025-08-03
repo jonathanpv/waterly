@@ -1,0 +1,74 @@
+:root {
+  --bg: #e6f2ff;            /* very light pastel blue */
+  --tube: #d1e7ff;          /* light pastel blue for tube */
+  --tick: #7aa7d9;          /* muted blue-gray for ticks */
+  --title: #1e40af;         /* deep blue for titles */
+  --sub: #3b82f6;           /* blue for subtitles */
+  --label: #e6f2ff;         /* light for contrast on dark blue circle */
+  --shine: #ffffff;
+  --wave1: rgba(255,255,255,0.35);
+  --wave2: rgba(255,255,255,0.22);
+  --wave3: rgba(255,255,255,0.12);
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #e6f2ff 0%, #cfe6ff 100%);
+  text-align: center;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.label {
+  fill: var(--label);
+  font-size: 1.8em;
+  text-anchor: middle;
+  letter-spacing: 1.2px;
+}
+
+.title {
+  fill: var(--title);
+  font-size: 2.5em;
+  text-anchor: middle;
+  font-weight: bold;
+}
+
+.subtitle {
+  fill: var(--sub);
+  font-size: 1.2em;
+  text-anchor: middle;
+}
+
+.gallons-label {
+  fill: var(--title);
+  font-size: 1.5em;
+  text-anchor: middle;
+  font-weight: bold;
+}
+
+.sparkle stop {
+  transition: stop-color 0.6s ease;
+}
+
+.indicator:focus-within circle {
+  outline: none;
+  stroke: #1e3a8a;
+  stroke-width: 3;
+}
