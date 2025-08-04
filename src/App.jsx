@@ -1,24 +1,22 @@
 import { useState } from 'react'
 import WaterConsumptionTracker from './WaterConsumptionTracker'
+import ScrollSnapSection from './ScrollSnapSection'
 import './App.css'
 
 function App() {
   const testValues = [720, 750, 780, 825, 760, 790, 810, 745]
   const [currentIndex, setCurrentIndex] = useState(0)
   
-  const handleNextValue = () => {
-    setCurrentIndex((prev) => (prev + 1) % testValues.length)
+  const handleSectionChange = (index) => {
+    setCurrentIndex(index % testValues.length)
   }
   
   return (
-    <div className="flex flex-col items-center">
-      <WaterConsumptionTracker currentValue={testValues[currentIndex]} />
-      <button 
-        onClick={handleNextValue}
-        className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
-      >
-        Next Value ({testValues[currentIndex]} gallons)
-      </button>
+    <div className="relative w-full h-screen overflow-hidden">
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <WaterConsumptionTracker currentValue={testValues[currentIndex]} />
+      </div>
+      <ScrollSnapSection onSectionChange={handleSectionChange} />
     </div>
   )
 }

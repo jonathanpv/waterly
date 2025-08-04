@@ -101,7 +101,7 @@ const WaterConsumptionTracker = ({ currentValue = 750 }) => {
       xmlns="http://www.w3.org/2000/svg" 
       viewBox="0 0 800 600" 
       aria-labelledby="title desc"
-      className='outline'
+      className=''
       role="img"
       style={{ width: '330px', height: '600px', display: 'block' }}
     >
