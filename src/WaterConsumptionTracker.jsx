@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react'
+import { AnimateNumber } from "motion-plus/react"
 import './WaterConsumptionTracker.css'
 
 const WaterConsumptionTracker = ({ currentValue = 750 }) => {
@@ -96,6 +97,20 @@ const WaterConsumptionTracker = ({ currentValue = 750 }) => {
     <div className="flex pt-12! flex-col items-center w-full h-full">
       <div className="text-5xl h-18 font-instrument">
         Water Consumption
+      </div>
+      <div className="flex items-center gap-2 mt-4 mb-2">
+        <AnimateNumber
+          className="text-3xl font-instrument font-bold text-blue-600"
+          transition={{
+            visualDuration: 0.6,
+            type: "spring",
+            bounce: 0.25,
+            opacity: { duration: 0.3, ease: "linear" },
+          }}
+        >
+          {currentValue}
+        </AnimateNumber>
+        <span className="text-2xl font-instrument text-blue-500">gallons</span>
       </div>
     <svg 
       xmlns="http://www.w3.org/2000/svg" 

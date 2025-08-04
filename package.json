@@ -13,6 +13,8 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.1.11",
     "@xstate/react": "^6.0.0",
+    "motion": "^12.23.12",
+    "motion-plus": "^1.5.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwindcss": "^4.1.11",
