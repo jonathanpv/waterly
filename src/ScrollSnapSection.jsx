@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { motion } from 'motion/react'
 
 const aiCompanies = [
   {
@@ -8,8 +9,8 @@ const aiCompanies = [
       <>
         <h3><strong>GPT Revolution</strong></h3>
         <ol>
-          <li><em>ChatGPT</em> - The conversational breakthrough</li>
-          <li><strong>DALL-E</strong> - Visual imagination unleashed</li>
+          <li><em >ChatGPT</em> - The conversational breakthrough</li>
+          <li><strong  >DALL-E</strong> - Visual imagination unleashed</li>
           <li><em>Codex</em> - Programming assistant supreme</li>
         </ol>
         <blockquote>
@@ -190,6 +191,7 @@ const aiCompanies = [
 const ScrollSnapSection = ({ onSectionChange }) => {
   const mainRef = useRef(null)
   const observerRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
     const main = mainRef.current
@@ -223,40 +225,74 @@ const ScrollSnapSection = ({ onSectionChange }) => {
   }, [onSectionChange])
 
   return (
-    <main 
-      ref={mainRef}
-      className="fixed inset-0 z-10 overflow-y-auto bg-black/20"
-      style={{
-        height: '100vh',
-        scrollSnapType: 'y mandatory'
-      }}
-    >
-      {aiCompanies.map((company, index) => (
-        <section
-          key={company.name}
-          data-index={index}
-          className="h-screen flex flex-col justify-center items-center px-8 py-12"
-          style={{
-            scrollSnapAlign: 'center'
-          }}
+    <div className="relative w-screen">
+      <motion.main 
+        ref={mainRef}
+        className="fixed inset-0 z-10 overflow-y-auto bg-white/10"
+        style={{
+          height: '100vh',
+          scrollSnapType: 'y mandatory'
+        }}
+        animate={{ 
+          opacity: isVisible ? 1 : 0,
+          pointerEvents: isVisible ? 'auto' : 'none'
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        {aiCompanies.map((company, index) => (
+          <section
+            key={company.name}
+            data-index={index}
+            className="h-screen flex flex-col justify-center items-center px-8 py-12"
+            style={{
+              scrollSnapAlign: 'center'
+            }}
+          >
+            <div className="w-80 max-w-80 flex flex-col items-start">
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-4xl" role="img" aria-label={company.name}>
+                  {company.avatar}
+                </span>
+                <h2 className="text-2xl font-instrument font-bold text-black m-0">
+                  {company.name}
+                </h2>
+              </div>
+              
+              <div className="font-instrument text-black leading-relaxed text-left prose max-w-none prose-li:marker:text-blue-600 [&_blockquote]:!border-l-blue-600 [&_blockquote]:!pl-4 [&_blockquote]:!ml-1">
+                {company.content}
+              </div>
+              
+              {isVisible && (
+                <motion.button
+                  onClick={() => setIsVisible(false)}
+                  className="h-9 w-24 p-4 font-instrument border-2 border-blue-400 text-blue-400 bg-transparent hover:bg-blue-400/10 transition-colors duration-200"
+                  style={{ borderRadius: '0px' }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Show Water
+                </motion.button>
+              )}
+            </div>
+          </section>
+        ))}
+      </motion.main>
+      
+      {!isVisible && (
+        <motion.button
+          onClick={() => setIsVisible(true)}
+          className="fixed bottom-6 left-1/2 z-20 h-9 w-24 font-instrument border-2 border-blue-400 text-blue-400 bg-transparent hover:bg-blue-400/10 transition-colors duration-200"
+          style={{ borderRadius: '0px' }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.5 }}
         >
-          <div className="prose prose-invert w-80 max-w-80 text-center">
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <span className="text-4xl" role="img" aria-label={company.name}>
-                {company.avatar}
-              </span>
-              <h2 className="text-2xl font-instrument font-bold text-white m-0">
-                {company.name}
-              </h2>
-            </div>
-            
-            <div className="font-instrument text-white/90 leading-relaxed text-left">
-              {company.content}
-            </div>
-          </div>
-        </section>
-      ))}
-    </main>
+          Show Text
+        </motion.button>
+      )}
+    </div>
   )
 }
 

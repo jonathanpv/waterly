@@ -118,7 +118,7 @@ const WaterConsumptionTracker = ({ currentValue = 750 }) => {
       aria-labelledby="title desc"
       className=''
       role="img"
-      style={{ width: '330px', height: '600px', display: 'block' }}
+      style={{ width: '330px', height: '500px', display: 'block' }}
     >
       
       <defs>
@@ -143,7 +143,7 @@ const WaterConsumptionTracker = ({ currentValue = 750 }) => {
         </mask>
       </defs>
 
-      <g className="whole" transform="translate(0,-40) scale(3)" transform-origin="400 300">
+      <g className="whole" transform="translate(0,-40) scale(2.5)" transform-origin="400 300">
         <use href="#tube" fill="#d1e7ff" opacity="0.85"/>
 
 
