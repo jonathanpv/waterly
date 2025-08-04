@@ -95,8 +95,8 @@ const WaterConsumptionTracker = ({ currentValue = 750 }) => {
 
   return (
     <div className="flex pt-12! flex-col items-center w-full h-full">
-      <div className="text-5xl h-18 font-instrument">
-        Water Consumption
+      <div className="w-[300px] h-26 text-4xl  font-instrument">
+        How much water does AI use?
       </div>
       <div className="flex items-center gap-2 mt-4 mb-2">
         <AnimateNumber

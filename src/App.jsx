@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import WaterConsumptionTracker from './WaterConsumptionTracker'
 import ScrollSnapSection from './ScrollSnapSection'
 import './App.css'
@@ -17,6 +18,7 @@ function App() {
         <WaterConsumptionTracker currentValue={testValues[currentIndex]} />
       </div>
       <ScrollSnapSection onSectionChange={handleSectionChange} />
+      <Analytics />
     </div>
   )
 }
