@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@theme {
+  --font-garamond: "EB Garamond", serif;
+  --font-geist: "Geist", sans-serif;
+  --font-instrument: "Instrument Serif", serif;
+  --font-poppins: "Poppins", sans-serif;
+}
+
 /* Minimal reset for the water tracker app */
 * {
   margin: 0;

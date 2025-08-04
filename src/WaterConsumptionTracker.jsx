@@ -1,16 +1,13 @@
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useEffect } from 'react'
 import './WaterConsumptionTracker.css'
 
-const WaterConsumptionTracker = () => {
-  const [currentValue, setCurrentValue] = useState(750)
+const WaterConsumptionTracker = ({ currentValue = 750 }) => {
   const wave1Ref = useRef(null)
   const wave2Ref = useRef(null)
   const wave3Ref = useRef(null)
   const animationRef = useRef(null)
   const baseRef = useRef(350)
-  const indexRef = useRef(0)
 
-  const gallonsValues = [720, 750, 780, 825, 760, 790, 810, 745]
 
   const s = (x, a = 1) => Math.sin(x) * a
 
@@ -31,12 +28,10 @@ const WaterConsumptionTracker = () => {
   }
 
 
-  const updateConsumption = () => {
-    const newValue = gallonsValues[indexRef.current % gallonsValues.length]
-    setCurrentValue(newValue)
 
+  useEffect(() => {
     const minVal = 700, maxVal = 850
-    const clamped = Math.max(minVal, Math.min(maxVal, newValue))
+    const clamped = Math.max(minVal, Math.min(maxVal, currentValue))
     const pct = (clamped - minVal) / (maxVal - minVal)
     const yTop = 520 - pct * 310
 
@@ -47,14 +42,12 @@ const WaterConsumptionTracker = () => {
 
     const tween = (now) => {
       const k = Math.min(1, (now - startTime) / dur)
-      const e = 1 - Math.pow(1 - k, 3)
+      const e = 1 - Math.pow(1 - k, 3) // easeOut cubic
       baseRef.current = start + (end - start) * e
       if (k < 1) requestAnimationFrame(tween)
     }
     requestAnimationFrame(tween)
-
-    indexRef.current++
-  }
+  }, [currentValue])
 
   useEffect(() => {
     let t = 0
@@ -91,26 +84,27 @@ const WaterConsumptionTracker = () => {
     }
 
     animationRef.current = requestAnimationFrame(animateLoop)
-    const interval = setInterval(updateConsumption, 3000)
 
     return () => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current)
       }
-      clearInterval(interval)
     }
   }, [])
 
   return (
+    <div className="flex pt-12! flex-col items-center w-full h-full">
+      <div className="text-5xl h-18 font-instrument">
+        Water Consumption
+      </div>
     <svg 
       xmlns="http://www.w3.org/2000/svg" 
       viewBox="0 0 800 600" 
-      aria-labelledby="title desc" 
+      aria-labelledby="title desc"
+      className='outline'
       role="img"
-      style={{ width: '100%', height: '100vh', display: 'block' }}
+      style={{ width: '330px', height: '600px', display: 'block' }}
     >
-      <title id="title">AI Water Consumption</title>
-      <desc id="desc">A vertical tube with animated layered liquid waves indicating changing water consumption values for data center usage.</desc>
       
       <defs>
         <linearGradient id="liquidGrad" x1="557" y1="150" x2="557" y2="546" gradientUnits="userSpaceOnUse">
@@ -134,16 +128,9 @@ const WaterConsumptionTracker = () => {
         </mask>
       </defs>
 
-      <text className="title" x="400" y="60">AI Water Consumption</text>
-      <text className="subtitle" x="400" y="90">Tracking Data Center Usage</text>
-
-      <g className="whole" transform="translate(0,-40)">
+      <g className="whole" transform="translate(0,-40) scale(3)" transform-origin="400 300">
         <use href="#tube" fill="#d1e7ff" opacity="0.85"/>
 
-        <g className="indicator" transform="translate(-6,0)">
-          <circle cx="294" cy="390" r="36" fill="#1e40af" />
-          <text className="label" x="294" y="401">{currentValue}</text>
-        </g>
 
         <g clipPath="url(#tubeClip)">
           <rect x="357" y="150" width="86" height="400" rx="43" ry="43" fill="url(#liquidGrad)" />
@@ -177,11 +164,9 @@ const WaterConsumptionTracker = () => {
           <line x1="358" y1="465" x2="370" y2="465" />
           <line x1="358" y1="503" x2="370" y2="503" />
         </g>
-
-        <text className="gallons-label" x="400" y="600">{currentValue} Gallons</text>
-        <text className="subtitle" x="400" y="620">Daily AI Processing</text>
       </g>
     </svg>
+    </div>
   )
 }
 
